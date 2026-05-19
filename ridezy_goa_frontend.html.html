@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ridezy — Goa's Favorite Ride</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--yellow:#FFD600;--yellow-dark:#E6C000;--black:#111111;--white:#FFFFFF;--gray:#F7F7F2;--text-muted:#555}
+body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{background:var(--black);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.logo span{font-size:1.6rem}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.8);font-weight:600;font-size:0.95rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--yellow)}
+.btn-nav{background:var(--yellow);color:var(--black);padding:10px 24px;border-radius:30px;font-weight:800;font-size:0.9rem;border:none;cursor:pointer;transition:transform 0.15s,background 0.2s}
+.btn-nav:hover{background:var(--yellow-dark);transform:scale(1.04)}
+
+/* HERO */
+.hero{background:var(--black);min-height:92vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden}
+.hero-bg{position:absolute;right:-60px;top:0;bottom:0;width:55%;background:linear-gradient(135deg,#FFD600 0%,#FFF176 60%,#FFD600 100%);clip-path:polygon(12% 0,100% 0,100% 100%,0% 100%);opacity:0.97}
+.hero-dots{position:absolute;right:8%;top:15%;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,0.18) 1.5px,transparent 1.5px) 0 0/22px 22px}
+.hero-content{position:relative;z-index:2;max-width:520px}
+.hero-badge{display:inline-block;background:var(--yellow);color:var(--black);font-weight:800;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,5.5rem);color:var(--white);line-height:1;margin-bottom:16px;letter-spacing:1px}
+.hero h1 em{color:var(--yellow);font-style:normal}
+.hero p{color:rgba(255,255,255,0.7);font-size:1.1rem;margin-bottom:36px;line-height:1.6}
+
+/* BOOKING CARD */
+.booking-card{background:var(--white);border-radius:20px;padding:28px;max-width:480px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.booking-card h3{font-weight:800;font-size:1.1rem;margin-bottom:18px;color:var(--black)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}
+.form-group select,.form-group input{border:2px solid #E5E5E5;border-radius:10px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:600;color:var(--black);background:var(--white);outline:none;cursor:pointer;transition:border-color 0.2s}
+.form-group select:focus,.form-group input:focus{border-color:var(--yellow)}
+.ride-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.ride-opt{border:2px solid #E5E5E5;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--white)}
+.ride-opt:hover{border-color:var(--yellow)}
+.ride-opt.active{border-color:var(--yellow);background:#FFFBE6}
+.ride-opt .icon{font-size:1.5rem;margin-bottom:4px}
+.ride-opt .name{font-size:0.75rem;font-weight:700;color:var(--black)}
+.ride-opt .price{font-size:0.8rem;font-weight:800;color:var(--yellow-dark)}
+.btn-book{width:100%;background:var(--yellow);color:var(--black);font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;padding:14px;border:none;border-radius:12px;cursor:pointer;transition:transform 0.15s,background 0.2s;margin-top:6px}
+.btn-book:hover{background:var(--yellow-dark);transform:translateY(-1px)}
+
+/* HERO VISUAL */
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px}
+.stat-pill{background:var(--white);border-radius:50px;padding:10px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.1);display:flex;align-items:center;gap:10px}
+.stat-pill .num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--black)}
+.stat-pill .label{font-size:0.75rem;font-weight:700;color:var(--text-muted);line-height:1.2}
+.car-illus{font-size:5rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.15))}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.section-label{display:inline-block;background:var(--yellow);color:var(--black);font-weight:800;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:1px;margin-bottom:10px}
+.subtext{color:var(--text-muted);font-size:1rem;max-width:480px;line-height:1.6;margin-bottom:40px}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:var(--gray);border-radius:20px;padding:32px 24px;position:relative;overflow:hidden}
+.step-num{position:absolute;top:-10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--yellow);opacity:0.4;line-height:1}
+.step-icon{font-size:2rem;margin-bottom:14px}
+.step h4{font-weight:800;font-size:1.05rem;margin-bottom:8px}
+.step p{color:var(--text-muted);font-size:0.9rem;line-height:1.5}
+
+/* PRICING */
+.pricing-bg{background:var(--black)}
+.pricing-bg h2,.pricing-bg .section-label{color:var(--white)}
+.pricing-bg .subtext{color:rgba(255,255,255,0.55)}
+.price-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.price-card{background:#1A1A1A;border-radius:20px;padding:28px 20px;border:2px solid #2A2A2A;transition:border-color 0.2s,transform 0.2s;cursor:default}
+.price-card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.price-card.featured{border-color:var(--yellow);background:#1F1C00}
+.price-card .ride-icon{font-size:2.5rem;margin-bottom:12px}
+.price-card .ride-name{font-weight:800;font-size:1rem;color:var(--white);margin-bottom:4px}
+.price-card .ride-desc{font-size:0.82rem;color:rgba(255,255,255,0.45);margin-bottom:18px}
+.price-tag{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--yellow);line-height:1}
+.price-tag span{font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.4)}
+.price-feat{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.price-feat li{list-style:none;font-size:0.82rem;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:6px}
+.price-feat li::before{content:"✓";color:var(--yellow);font-weight:800}
+
+/* ROUTES */
+.routes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.route-card{border:2px solid #EBEBEB;border-radius:16px;padding:20px;display:flex;align-items:center;gap:14px;transition:border-color 0.2s,transform 0.2s;cursor:default}
+.route-card:hover{border-color:var(--yellow);transform:translateY(-2px)}
+.route-icon{width:44px;height:44px;background:var(--yellow);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.route-info .from-to{font-weight:800;font-size:0.95rem;color:var(--black)}
+.route-info .arrow{color:var(--yellow-dark);margin:0 4px}
+.route-info .distance{font-size:0.8rem;color:var(--text-muted);margin-top:2px}
+.route-price{margin-left:auto;background:var(--yellow);color:var(--black);font-weight:800;font-size:0.95rem;padding:6px 14px;border-radius:20px;white-space:nowrap}
+
+/* TESTIMONIALS */
+.testi-bg{background:var(--gray)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{background:var(--white);border-radius:20px;padding:28px;border:2px solid transparent;transition:border-color 0.2s}
+.testi-card:hover{border-color:var(--yellow)}
+.stars{color:var(--yellow);font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:0.95rem;color:var(--black);line-height:1.6;margin-bottom:18px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;color:var(--black)}
+.author-name{font-weight:800;font-size:0.9rem}
+.author-loc{font-size:0.78rem;color:var(--text-muted)}
+
+/* FOOTER */
+footer{background:var(--black);padding:50px 5% 30px;color:rgba(255,255,255,0.7)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);margin-bottom:12px}
+.footer-tagline{font-size:0.88rem;line-height:1.6;max-width:220px}
+.footer-col h5{color:var(--white);font-weight:800;font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul a{font-size:0.88rem;transition:color 0.2s}
+.footer-col ul a:hover{color:var(--yellow)}
+.footer-bottom{border-top:1px solid #2A2A2A;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:0.82rem}
+.social-links{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;border-radius:50%;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:all 0.2s;cursor:pointer}
+.social-btn:hover{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--yellow);color:var(--black);padding:14px 24px;border-radius:12px;font-weight:800;font-size:0.95rem;transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999;box-shadow:0 8px 30px rgba(0,0,0,0.2)}
+.toast.show{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🛺 <span>RIDEZY</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#routes">Routes</a></li>
+  </ul>
+  <button class="btn-nav" onclick="scrollTo('#home')">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🌴 Goa's #1 Ride Service</div>
+    <h1>Your Ride<br/>Across <em>Goa</em>,<br/>Anytime.</h1>
+    <p>Fast, safe &amp; affordable rides from ₹200 to ₹400 — anywhere in Goa.</p>
+
+    <div class="booking-card">
+      <h3>🗺️ Book Your Ride</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pickup</label>
+          <select id="pickup">
+            <option value="">Select location</option>
+            <option>Panaji</option><option>Calangute</option><option>Baga</option>
+            <option>Anjuna</option><option>Vasco da Gama</option><option>Margao</option>
+            <option>Mapusa</option><option>Colva</option><option>Palolem</option><option>Arambol</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Drop</label>
+          <select id="drop">
+            <option value="">Select location</option>
+            <option>Panaji</option><option>Calangute</option><option>Baga</option>
+            <option>Anjuna</option><option>Vasco da Gama</option><option>Margao</option>
+            <option>Mapusa</option><option>Colva</option><option>Palolem</option><option>Arambol</option>
+          </select>
+        </div>
+      </div>
+      <div class="ride-options">
+        <div class="ride-opt active" onclick="selectRide(this,'Bike','₹200')">
+          <div class="icon">🛵</div>
+          <div class="name">Bike</div>
+          <div class="price">₹200</div>
+        </div>
+        <div class="ride-opt" onclick="selectRide(this,'Auto','₹250')">
+          <div class="icon">🛺</div>
+          <div class="name">Auto</div>
+          <div class="price">₹250</div>
+        </div>
+        <div class="ride-opt" onclick="selectRide(this,'Hatchback','₹300')">
+          <div class="icon">🚗</div>
+          <div class="name">Hatch</div>
+          <div class="price">₹300</div>
+        </div>
+        <div class="ride-opt" onclick="selectRide(this,'SUV','₹400')">
+          <div class="icon">🚙</div>
+          <div class="name">SUV</div>
+          <div class="price">₹400</div>
+        </div>
+      </div>
+      <button class="btn-book" onclick="bookRide()">Confirm Ride →</button>
+    </div>
+  </div>
+
+  <div class="hero-visual" style="display:flex;flex-direction:column;gap:14px;right:7%;top:50%;transform:translateY(-50%);position:absolute;z-index:2">
+    <div class="stat-pill"><span class="num">50+</span><div class="label">Active<br/>Drivers</div></div>
+    <div class="car-illus">🚗</div>
+    <div class="stat-pill"><span class="num">4.9</span><div class="label">Avg<br/>Rating</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">How It Works</div>
+  <h2>Ride in 3 Simple Steps</h2>
+  <p class="subtext">Getting around Goa has never been easier. No haggling, no surge pricing games.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">📍</div>
+      <h4>Enter Locations</h4>
+      <p>Choose your pickup and drop anywhere across Goa — beach, market, or airport.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🚗</div>
+      <h4>Pick Your Ride</h4>
+      <p>Bike, Auto, Hatchback or SUV — flat fares from ₹200 to ₹400, no surprises.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">✅</div>
+      <h4>Ride &amp; Relax</h4>
+      <p>Your driver arrives in minutes. Enjoy the Goa breeze!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="pricing">
+  <div class="section-label" style="background:#2A2500">🟡 Flat Fares</div>
+  <h2 style="color:white">Simple Flat Fares<br/>Across All of Goa</h2>
+  <p class="subtext">No surge. No hidden fees. One flat fare, every time.</p>
+  <div class="price-cards">
+    <div class="price-card">
+      <div class="ride-icon">🛵</div>
+      <div class="ride-name">Bike Ride</div>
+      <div class="ride-desc">Solo trips, fastest option</div>
+      <div class="price-tag">₹200 <span>flat</span></div>
+      <ul class="price-feat">
+        <li>1 passenger</li>
+        <li>Fastest in traffic</li>
+        <li>Great for beaches</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="ride-icon">🛺</div>
+      <div class="ride-name">Auto Rickshaw</div>
+      <div class="ride-desc">Budget-friendly &amp; breezy</div>
+      <div class="price-tag">₹250 <span>flat</span></div>
+      <ul class="price-feat">
+        <li>1–2 passengers</li>
+        <li>Open-air experience</li>
+        <li>Local favourite</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="ride-icon">🚗</div>
+      <div class="ride-name">Hatchback</div>
+      <div class="ride-desc">Comfortable 4-seater AC</div>
+      <div class="price-tag">₹300 <span>flat</span></div>
+      <ul class="price-feat">
+        <li>Up to 4 passengers</li>
+        <li>Air-conditioned</li>
+        <li>Ideal for families</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="ride-icon">🚙</div>
+      <div class="ride-name">SUV</div>
+      <div class="ride-desc">Spacious, great for groups</div>
+      <div class="price-tag">₹400 <span>flat</span></div>
+      <ul class="price-feat">
+        <li>Up to 6 passengers</li>
+        <li>Premium comfort</li>
+        <li>Luggage space</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR ROUTES -->
+<section id="routes">
+  <div class="section-label">Popular Routes</div>
+  <h2>Goa's Most Loved Rides</h2>
+  <p class="subtext">From north to south — we cover every corner of Goa.</p>
+  <div class="routes-grid">
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Panaji <span class="arrow">→</span> Calangute</div><div class="distance">~18 km • 25 mins</div></div><div class="route-price">₹300</div></div>
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Margao <span class="arrow">→</span> Palolem</div><div class="distance">~35 km • 45 mins</div></div><div class="route-price">₹350</div></div>
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Vasco <span class="arrow">→</span> Baga Beach</div><div class="distance">~30 km • 40 mins</div></div><div class="route-price">₹400</div></div>
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Mapusa <span class="arrow">→</span> Anjuna</div><div class="distance">~8 km • 15 mins</div></div><div class="route-price">₹250</div></div>
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Panaji <span class="arrow">→</span> Airport</div><div class="distance">~28 km • 35 mins</div></div><div class="route-price">₹350</div></div>
+    <div class="route-card"><div class="route-icon">📍</div><div class="route-info"><div class="from-to">Calangute <span class="arrow">→</span> Colva</div><div class="distance">~40 km • 55 mins</div></div><div class="route-price">₹400</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-bg">
+  <div class="section-label">Reviews</div>
+  <h2>Goa Loves Ridezy</h2>
+  <p class="subtext">Trusted by tourists and locals across the coast.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Booked a ride from Panaji to Calangute in 2 minutes. Driver was super friendly, knew all the best shacks too. Flat fare — no bargaining drama!"</p>
+      <div class="testi-author"><div class="avatar">PR</div><div><div class="author-name">Priya Rao</div><div class="author-loc">Mumbai, Maharashtra</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"As a tourist I was worried about getting ripped off. Ridezy's fixed pricing was a game changer. Used it every single day of my Goa trip!"</p>
+      <div class="testi-author"><div class="avatar">JM</div><div><div class="author-name">James Miller</div><div class="author-loc">London, UK</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Better than autos who quote double the price. Ridezy is consistent, fast and genuinely built for Goa. Proud to support a local app!"</p>
+      <div class="testi-author"><div class="avatar">RS</div><div><div class="author-name">Rahul Sawant</div><div class="author-loc">Panaji, Goa</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">🛺 RIDEZY</div>
+      <p class="footer-tagline">Goa's favourite ride service. Fast, fair and always there for you.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Riders</h5>
+      <ul>
+        <li><a href="#">Book a Ride</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Safety</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Drivers</h5>
+      <ul>
+        <li><a href="#">Join as Driver</a></li>
+        <li><a href="#">Requirements</a></li>
+        <li><a href="#">Earnings</a></li>
+        <li><a href="#">Driver App</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Ridezy. All rights reserved. Made with ❤️ in Goa.</p>
+    <div class="social-links">
+      <div class="social-btn">📸</div>
+      <div class="social-btn">💬</div>
+      <div class="social-btn">🐦</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">🎉 Ride booked! Driver on the way.</div>
+
+<script>
+function selectRide(el,name,price){
+  document.querySelectorAll('.ride-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+}
+function bookRide(){
+  const p=document.getElementById('pickup').value;
+  const d=document.getElementById('drop').value;
+  if(!p||!d){alert('Please select both pickup and drop locations!');return;}
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
